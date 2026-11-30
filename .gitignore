@@ -1,0 +1,24 @@
+# Dados das reuniões (nunca versionar)
+/audios/
+/saida/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.webm
+
+# Credenciais
+.env
+API.txt
+*.key
+
+# Ambiente e build
+.venv/
+venv/
+__pycache__/
+build/
+build2/
+dist/
+dist2/
+installer_output/
+*.spec

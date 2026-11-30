@@ -1,0 +1,68 @@
+{
+  "resumo_executivo": "As três falas (fictícias) convergem na ideia de que a inovação aberta depende de aproximar cedo universidade, indústria e startups. Os principais gargalos citados foram a propriedade intelectual, a falta de continuidade após hackathons e a dificuldade de financiar as primeiras etapas. Há consenso sobre o valor da mentoria e da cultura de experimentação.",
+  "topicos_principais": [
+    {"topico": "Parcerias universidade-startup", "descricao": "Aproximar pesquisa e mercado cedo, com regras claras e um ponto único de contato.", "mencoes": 9},
+    {"topico": "Propriedade intelectual", "descricao": "Contratos lentos travam a colaboração; há divergência sobre quanto proteger.", "mencoes": 8},
+    {"topico": "Financiamento inicial", "descricao": "Dinheiro semente dá continuidade aos protótipos feitos em hackathons.", "mencoes": 7},
+    {"topico": "Cultura de experimentação", "descricao": "Pilotos baratos e erro rápido valem mais que planejamento longo.", "mencoes": 6},
+    {"topico": "Talentos e mentoria", "descricao": "Pesquisadores precisam de apoio para falar com a indústria e propor ideias.", "mencoes": 5}
+  ],
+  "palavras_nuvem": [
+    {"palavra": "inovação aberta", "peso": 100},
+    {"palavra": "startups", "peso": 90},
+    {"palavra": "universidade", "peso": 85},
+    {"palavra": "indústria", "peso": 80},
+    {"palavra": "propriedade intelectual", "peso": 78},
+    {"palavra": "financiamento", "peso": 72},
+    {"palavra": "hackathon", "peso": 70},
+    {"palavra": "mentoria", "peso": 66},
+    {"palavra": "ecossistema", "peso": 64},
+    {"palavra": "colaboração", "peso": 60},
+    {"palavra": "protótipo", "peso": 58},
+    {"palavra": "talentos", "peso": 55},
+    {"palavra": "empreendedorismo", "peso": 54},
+    {"palavra": "pesquisa", "peso": 52},
+    {"palavra": "desafios", "peso": 50},
+    {"palavra": "cultura de experimentação", "peso": 48},
+    {"palavra": "transferência de tecnologia", "peso": 46},
+    {"palavra": "dados", "peso": 44},
+    {"palavra": "parcerias", "peso": 42},
+    {"palavra": "workshops", "peso": 38},
+    {"palavra": "contrato", "peso": 36},
+    {"palavra": "licenças abertas", "peso": 34},
+    {"palavra": "piloto", "peso": 32},
+    {"palavra": "comunidade", "peso": 30},
+    {"palavra": "podcasts", "peso": 26}
+  ],
+  "frases_chave": [
+    "A inovação aberta só funciona se todos sentarem na mesma mesa cedo.",
+    "Um hackathon sem continuidade vira só um fim de semana divertido.",
+    "Errar rápido com um piloto barato é melhor do que planejar por dois anos.",
+    "Proteger demais atrapalha a colaboração."
+  ],
+  "pontos_convergencia": [
+    "Universidade, indústria e startups precisam se aproximar antes do protótipo.",
+    "Financiamento inicial, mesmo pequeno, dá continuidade às ideias.",
+    "Mentoria e workshops ajudam pesquisadores a conversar com o mercado."
+  ],
+  "pontos_divergencia": [
+    "Quanto proteger a propriedade intelectual: regras claras de titularidade ou licenças mais abertas.",
+    "Onde concentrar esforço: em eventos pontuais como hackathons ou em uma comunidade contínua."
+  ],
+  "proximos_passos": [
+    {"acao": "Criar um ponto único de contato para propostas de desafios", "responsavel": "Coordenação do ecossistema", "prazo": "curto prazo"},
+    {"acao": "Padronizar um modelo de contrato de propriedade intelectual", "responsavel": "Núcleo jurídico", "prazo": "médio prazo"},
+    {"acao": "Reservar verba semente para continuar protótipos de hackathons", "responsavel": "Patrocinadores e indústria", "prazo": "médio prazo"},
+    {"acao": "Organizar encontros regulares de mentoria", "responsavel": "Universidade", "prazo": "curto prazo"}
+  ],
+  "eventos_anuais": {
+    "desafio": "Desafio de empreendedorismo com problemas reais descritos pela indústria, com mentoria ao longo do processo.",
+    "hackaton": "Hackathon aberto com dados fornecidos por empresas e uma segunda etapa financiada para os melhores protótipos.",
+    "workshop": "Workshop prático sobre propriedade intelectual e contratos de parceria.",
+    "podcast": {
+      "tema": "Como transformar pesquisa em produto",
+      "convidados": ["Pesquisador fictício", "Fundador de startup fictício"]
+    }
+  },
+  "recomendacao_proximo_evento": "Um encontro menor e recorrente, focado em continuidade: apresentar o que aconteceu com os protótipos do último hackathon."
+}
