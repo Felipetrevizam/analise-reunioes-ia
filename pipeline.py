@@ -66,9 +66,10 @@ except ImportError:
     CUDA_DISPONIVEL = False
 
 try:
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types as genai_types
 except ImportError:
-    sys.exit("❌  Instale: pip install google-generativeai")
+    sys.exit("❌  Instale: pip install google-genai")
 
 try:
     from wordcloud import WordCloud
@@ -343,15 +344,13 @@ def analisar_com_gemini(
             "    Obtenha uma chave grátis em: https://aistudio.google.com/app/apikey"
         )
 
-    genai.configure(api_key=api_key, transport="rest")
-    
+    cliente = genai.Client(api_key=api_key)
+
     # Lista de modelos gratuitos para tentar caso ocorram erros
     modelos_fallback = [
         gemini_model or GEMINI_MODEL,
-        "gemini-2.5-flash",
-        "gemini-1.5-flash",
-        "gemini-1.5-pro",
-        "gemini-1.0-pro"
+        "gemini-flash-latest",
+        "gemini-3.1-flash-lite",
     ]
     # Remover duplicatas preservando a ordem
     modelos_fallback = list(dict.fromkeys(modelos_fallback))
@@ -373,19 +372,22 @@ def analisar_com_gemini(
 
     for modelo_nome in modelos_fallback:
         print(f"\n🤖 Tentando conectar ao Gemini ({modelo_nome})...")
-        modelo = genai.GenerativeModel(modelo_nome)
-        
+
         sucesso_neste_modelo = False
         for tentativa in range(1, max_tentativas + 1):
             try:
-                resposta = modelo.generate_content(prompt)
+                resposta = cliente.models.generate_content(
+                    model=modelo_nome,
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(response_mime_type="application/json"),
+                )
                 sucesso_neste_modelo = True
                 modelo_nome_usado = modelo_nome
                 break
             except Exception as e:
                 erro_str = str(e).lower()
-                # Se for Rate Limit / Quota
-                if "429" in erro_str or "toomanyrequests" in type(e).__name__.lower() or "quota" in erro_str:
+                # Rate limit, cota ou servidor sobrecarregado (vale esperar e tentar de novo)
+                if any(t in erro_str for t in ("429", "quota", "resource_exhausted", "503", "unavailable", "overloaded")):
                     espera = 20 * tentativa
                     if tentativa < max_tentativas:
                         print(f"⏳  Rate limit atingido. Aguardando {espera}s antes de tentar novamente ({tentativa}/{max_tentativas})...")
@@ -406,7 +408,7 @@ def analisar_com_gemini(
     if not resposta:
         sys.exit("❌  Nenhum modelo Gemini da lista funcionou. Verifique sua conexão e sua chave API.")
 
-    texto = resposta.text.strip()
+    texto = (resposta.text or "").strip()
 
     # remove possíveis delimitadores markdown
     if texto.startswith("```"):

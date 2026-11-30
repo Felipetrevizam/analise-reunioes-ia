@@ -31,7 +31,7 @@ def build():
         "--collect-all", "nvidia.cuda_nvrtc",
         
         # Imports ocultos que o PyInstaller pode perder
-        "--hidden-import", "google.generativeai",
+        "--collect-submodules", "google.genai",
         "--hidden-import", "wordcloud",
         
         # Inclui dependências locais

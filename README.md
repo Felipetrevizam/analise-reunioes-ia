@@ -57,7 +57,7 @@ Na primeira execução o faster-whisper baixa o modelo escolhido.
 |--------|------|--------|
 | Modelo do Whisper (tiny, base, small, medium) | `WHISPER_MODEL` em `pipeline.py` ou menu do app | `tiny` |
 | Transcrições em paralelo na CPU | `MAX_WORKERS` em `pipeline.py` ou menu do app | `1` |
-| Modelo do Gemini | variável de ambiente `GEMINI_MODEL` | definido em `pipeline.py`, com lista de modelos de reserva |
+| Modelo do Gemini | variável de ambiente `GEMINI_MODEL` | `gemini-3.5-flash`, com dois modelos de reserva |
 | Assunto das apresentações, usado no prompt e na capa | variável de ambiente `TEMA_EVENTO` | `inovação aberta` |
 
 Os modelos maiores do Whisper transcrevem melhor e demoram mais. Em computador com pouca memória, deixe `MAX_WORKERS` em 1.
@@ -68,7 +68,8 @@ Os modelos maiores do Whisper transcrevem melhor e demoram mais. Em computador c
 
 ## Limitações conhecidas
 
-- O pacote `google-generativeai` foi descontinuado. A migração para o `google-genai` e a atualização da lista de modelos ainda não foram feitas.
+- Os nomes de modelos do Gemini mudam com frequência. Se aparecer erro de modelo não encontrado, defina `GEMINI_MODEL` com um nome válido da [lista de modelos e descontinuações](https://ai.google.dev/gemini-api/docs/deprecations). Os modelos de reserva do código são `gemini-flash-latest` e `gemini-3.1-flash-lite`.
+- A chamada ao Gemini foi migrada para o `google-genai` e testada com um cliente simulado (limite de requisições, modelo inexistente, resposta em bloco de código). Ainda não foi testada com uma chave real.
 - As transcrições são enviadas à API do Gemini. Antes de usar com gravações confidenciais, vale conferir os termos de uso da sua conta.
 - Com poucas transcrições curtas, como no exemplo, quase todas as palavras aparecem perto umas das outras e a rede fica densa. Com mais conteúdo os grupos se separam melhor.
 

@@ -1,7 +1,7 @@
 # Instale com: pip install -r requirements.txt
 faster-whisper>=1.0.0       # transcrição (motor CTranslate2, leve e rápido)
 ctranslate2>=4.0.0          # backend de inferência (suporte CUDA)
-google-generativeai>=0.8.0  # análise com Gemini
+google-genai>=1.0.0         # análise com Gemini
 wordcloud>=1.9.3            # nuvem de palavras
 matplotlib>=3.8.0           # gráficos
 networkx>=3.0               # rede de co-ocorrência e comunidades
